@@ -1,0 +1,16 @@
+BabelStream
+Version: 3.4
+Implementation: OpenCL
+Running kernels 50 times
+Precision: double
+Array size: 80.0 MB (=0.1 GB)
+Total size: 240.0 MB (=0.2 GB)
+Using OpenCL device cpu-sandybridge-11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+Driver: 6.0+debian
+Reduction kernel config: 4 groups of size 8
+Function    MBytes/sec  Min (sec)   Max         Average     
+Copy        12300.906   0.01301     0.03309     0.01531     
+Mul         12268.467   0.01304     0.03586     0.01531     
+Add         14178.505   0.01693     0.04709     0.02040     
+Triad       14165.781   0.01694     0.05105     0.02050     
+Dot         2423.432    0.06602     0.55034     0.11662     
