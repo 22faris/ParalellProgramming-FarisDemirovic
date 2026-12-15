@@ -59,7 +59,7 @@ sbatch overload.sh
 For testing this, I used this command:
 
 ```
-stress --cpu <N> --timeout 60s
+stress --cpu 4 --timeout 60s
 ```
 
 ![without scheduler](screenshots/stressing-top.png)
@@ -67,13 +67,17 @@ stress --cpu <N> --timeout 60s
 **Is the behavior different?** Yes.
 
 - **With Slurm:** the jobs run one after another. Each job gets the whole machine to itself, and the others wait in the queue. The CPUs are never oversubscribed.
-- **Without Slurm:** both commands start immediately, so there are `2 × <N>` worker processes competing for only `<N>` threads. The operating system time-slices them, and each worker gets only about 50% of a CPU in `top`. The load average roughly doubles and the VM becomes slow and less responsive.
+  
+- **Without Slurm:** both commands start immediately, so there are `2 × 4 = 8` worker processes competing for only 4 threads. The operating system time-slices them, and each worker gets only about 50% of a CPU in `top`. The load average roughly doubles and the VM becomes slow and less responsive.
 
 **Do they eventually give the same result?** Mostly yes, but not in the same way.
 
 - `stress` is **time-based** (`--timeout 60s`), so both terminals finish after about 60 seconds and report a successful run. The final output looks the same.
+  
 - However, without the scheduler each run did only about **half the real work** it would have done alone, because it had to share the CPUs.
+  
 - For a **work-based** program (like `compute.sh`, which has a fixed amount of computation), both runs would finish later, taking about twice as long, so the total time ends up about the same as running them one after another.
+  
 - The important difference is **control**: the scheduler guarantees each job gets the resources it asked for and prevents slowdowns, instability and unfair sharing. On a multi-user cluster, without a scheduler one user could slow down everyone else.
 
 ---
